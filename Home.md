@@ -44,7 +44,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   Yes and no. You can specify that a variable is (partially) unconstrained by setting its hard bounds to `-Inf` or `Inf`. 
   
-  However, we encourage users to always set finite, empirically meaningful hard bounds (see the previous question).
+  However, we encourage users to always set finite, *empirically meaningful* hard bounds (see the previous question).
   Infinities are never empirically meaningful, unless perhaps [if you are in a black hole](https://en.wikipedia.org/wiki/Cosmic_censorship_hypothesis).
   For this reason, support for infinite bounds might be removed in future versions of BADS.
 
@@ -56,8 +56,8 @@ This FAQ is under construction. Please check again in a few days or send me your
   no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them equal to `LB` and `UB`, but this should 
   not be the norm.
 
-  In the example from the previous question, the plausible bounds for `sigma` (pointing motor noise) could go from a few 
-  pixels for `PLB` and several cm for `UB`.
+  In the example above (see previous question about `LB` and `UB`), the plausible bounds for `sigma` (pointing motor noise) 
+  could go from a few pixels for `PLB` and several cm for `PUB`.
   
 ## Output arguments
 
