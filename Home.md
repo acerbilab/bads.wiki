@@ -7,6 +7,8 @@ This FAQ is under construction. Please check again in a few days or send me your
 - [General](#general)
   - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-bads-suited-for)
 - [Installation](#installation)
+  - [Where can I download BADS?](#where-can-i-download-bads)
+  - [Which MATLAB toolboxes or external packages does BADS require?](#which-matlab-toolboxes-or-external-packages-does-bads-require)
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
@@ -26,23 +28,23 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## Installation
 
-- **Where can I download BADS?**
+- #### Where can I download BADS?
 
   [Here](https://github.com/lacerbi/bads/archive/master.zip).
 
-- **Which MATLAB toolboxes or external packages does BADS require?**
+- #### Which MATLAB toolboxes or external packages does BADS require?
 
   BADS does not require the separate installation of any external package. (BADS uses [GPML v3.6](http://www.gaussianprocess.org/gpml/code/matlab/doc/), which is already included in the installation bundle.)
 
   BADS should run with only a bare installation of MATLAB, although having the MATLAB [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ would speed things up for the optimization of the Gaussian process hyperparameters.
 
-- **I am having trouble installing BADS. Can you help?**
+- #### I am having trouble installing BADS. Can you help?
 
   Sure. The BADS installation should be pretty straightforward, so write me in detail which problem you are having.
 
 ## Input arguments
 
-- **What is the objective function?**
+- #### What is the objective function?
 
   The *objective* or *target* function is the function that you want BADS to minimize. It is specified by a function handle 
   `fun`. 
@@ -50,11 +52,11 @@ This FAQ is under construction. Please check again in a few days or send me your
   For a typical model-fitting problem, `fun` is a function that computes the negative log likelihood of an input parameter 
   vector `x`, for a given dataset and model.
 
-- **Why the *negative* log likelihood?**
+- #### Why the *negative* log likelihood?
 
   Because in the typical model-fitting scenario we want to [maximize the likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). Which is the same as maximizing the log likelihood. Which is the same as minimizing minus the log likelihood, *aka* the negative log likelihood.
 
-- **My objective function requires additional data/inputs. How do I pass them to BADS?**
+- #### My objective function requires additional data/inputs. How do I pass them to BADS?
 
   Suppose that your function takes two inputs, `fun(x,data)`.
 
@@ -71,11 +73,11 @@ This FAQ is under construction. Please check again in a few days or send me your
   ```matlab
   X = bads(fun,X0,LB,UB,PLB,PUB,NONBCON,OPTIONS,data) 
   ```
-- **How do I choose the starting point `X0`?**
+- #### How do I choose the starting point `X0`?
 
   First of all, keep in mind that you should restart BADS from different starting points. Probably a minimum of ten, ideally dozens, depending on your problem.
 
-- **How do I choose `LB` and `UB`?**
+- #### How do I choose `LB` and `UB`?
 
   `LB` and `UB` are the *hard bounds* of the optimization. In theory, you could set them to the *mathematical* limits of 
   your variables. However, using the mathematical limits of a variable is a [bad](https://youtu.be/jyaLZHiJJnE?t=7s) choice 
@@ -93,7 +95,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   meaningful* number. Do **not** pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
   justified in the context of your problem.
 
-- **Does BADS support (partially) unconstrained optimization?**
+- #### Does BADS support (partially) unconstrained optimization?
 
   Yes and no. You can specify that a variable is (partially) unconstrained by setting its hard bounds to `-Inf` or `Inf`. 
   
@@ -101,7 +103,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   Infinities are never empirically meaningful, unless perhaps [if you are in a black hole](https://en.wikipedia.org/wiki/Cosmic_censorship_hypothesis).
   For this reason, support for infinite bounds might be removed in future versions of BADS.
 
-- **How do I choose `PLB` and `PUB`?**
+- #### How do I choose `PLB` and `PUB`?
 
   `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
   range in which you would expect to find almost all solutions. The *plausible box* defined by `PLB` and `PUB` naturally 
@@ -116,37 +118,37 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## Noisy objective function
 
-- **What is a *noisy* objective function?**
+- #### What is a *noisy* objective function?
 
   A *noisy* (or *stochastic*) objective function is an objective that will return different results if evaluated twice at the same point `x`. A non-noisy objective function is *deterministic*.
 
   For model fitting, objective functions can be noisy if the log likelihood is evaluated through simulation (e.g., via Monte Carlo methods).
 
-- **Why are noisy objective functions treated differently?**
+- #### Why are noisy objective functions treated differently?
 
   For a deterministic objective, we assume that the goal is to minimize *f(x)*. For a noisy objective, we assume that the goal is to minimize the *expected value* of *f(x)*, also written as E[*f(x)*]. For this reason, BADS will not simply blindly trust whatever *f(x)* returns, but will do some internal computation to estimate E[*f(x)*] (effectively, smoothing the observed function values via a Gaussian process).
 
   Incidentally, this means that ideally the function that you provide (and that computes the negative log likelihood) should be an *unbiased* estimator of the negative log likelihood, but this is a story for another time.
 
-- **Should I tell BADS that my objective is noisy?**
+- #### Should I tell BADS that my objective is noisy?
 
   Please do so. Set `OPTIONS.UncertaintyHandling = 1` to tell BADS that the optimization is noisy.
 
   If you forget about it, BADS will determine at initialization whether the provided objective is noisy, by evaluating it twice at `X0`. Note that this test can occasionally fail (about once every ten billion times).
 
-- **Can BADS handle any arbitrary amount of noise in the objective?**
+- #### Can BADS handle any arbitrary amount of noise in the objective?
   
   No. BADS works best if the standard deviation of the objective function, when evaluated in the vicinity of the solution, is of order `1` (this is the default assumption). If you approximately know the magnitude of the noise in the vicinity of the solution, you can help BADS by specifying it in advance (set `OPTIONS.NoiseSize = sigmaest`, where `sigmaest` is your estimate of the standard deviation).
 
   If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1. Note that the noise farther away from the solution can be much larger, and this is okay.
 
-- **Does BADS assume that the noise is the same for all inputs?**
+- #### Does BADS assume that the noise is the same for all inputs?
 
   Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depend on the location.
 
 ## Miscellanea
 
-- **This is interesting, but shouldn't we ideally compute full posterior distributions?**
+- #### This is interesting, but shouldn't we ideally compute full posterior distributions?
 
   Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#general)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
 
