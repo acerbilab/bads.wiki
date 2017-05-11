@@ -160,6 +160,12 @@ This FAQ is under construction. Please check again in a few days or send me your
   substantial biases in `FVAL`, which could have catastrophic effects for model selection. 
   For this reason, we chose a more conservative approach for estimating `FVAL`.
 
+- #### What's in the undocumented outputs of BADS?
+
+  BADS currently has two undocumented outputs, `OPTIMSTATE` and `GPSTRUCT`. The former contains a large number of fields 
+  related to the state of the optimization, whereas the latter contains information about the GP model. As of now, these 
+  structs are returned for debugging purposes. Future versions of BADS might change the interface for these outputs.
+
 ## Noisy objective function
 
 - #### What is a *noisy* objective function?
