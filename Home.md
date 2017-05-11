@@ -20,7 +20,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 15` (*maybe* `20`).
 
-  If your objective function is fully analytical, BADS is most likely not suited for your problem. You should compute derivatives and use a gradient-based optimizer (and even consider computing the full posterior via Markov Chain Monte Carlo, instead of getting only a point estimate via optimization).
+  If your objective function is fully analytical, BADS is most likely not suited for your problem. In that case, we recommend that you compute derivatives and use a gradient-based optimizer (and even consider computing the full posterior via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization).
 
 
 ## Installation
