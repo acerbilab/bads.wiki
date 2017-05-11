@@ -144,6 +144,19 @@ This FAQ is under construction. Please check again in a few days or send me your
   
 ## Output arguments
 
+- #### How is `FVAL` computed?
+
+  `FVAL` is the (estimated) value of the objective function at `X`, the returned optimum. 
+
+  For a deterministic (not-noisy) objective, this is simply `FUN(X)`, where `FUN` is the objective function handle. For a [noisy objective](#what-is-a-noisy-objective-function), `FVAL` is an estimate obtained by averaging several evaluations of `FUN(X)`, whose number is defined by `OPTIONS.NoiseFinalSamples` (default is `OPTIONS.NoiseFinalSamples = 10`).
+
+- #### Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?
+
+  Glad that you ask. Yes, in theory we could use the Gaussian process (GP) mean prediction at `X`. In fact, that is what we 
+  did for the benchmark described in the BADS paper. However, the GP prediction can occasionally fail, sometimes subtly. 
+  While this mismatch is not a major problem *during* optimization, it could potentially introduce hard-to-detect but 
+  substantial biases in `FVAL`. For this reason, we chose a more conservative approach for estimating `FVAL`.
+
 ## Noisy objective function
 
 - #### What is a *noisy* objective function?
