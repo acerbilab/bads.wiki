@@ -1,3 +1,5 @@
+# BADS: Frequently Asked Questions
+
 This FAQ is under construction. Please check again in a few days or send me your question at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
 ## Table of contents
