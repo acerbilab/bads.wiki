@@ -68,7 +68,9 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 - #### Why the *negative* log likelihood?
 
-  Because in the typical model-fitting scenario we want to [maximize the likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). Which is the same as maximizing the log likelihood. Which is the same as minimizing minus the log likelihood, *aka* the negative log likelihood.
+  By mathematical convention, BADS *minimizes* the objective function, as most other optimization algorithms. 
+
+  In the typical model-fitting scenario we want to [maximize the likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). Which is the same as maximizing the log likelihood. Which is the same as minimizing minus the log likelihood, *aka* the negative log likelihood. 
 
 - #### My objective function requires additional data/inputs. How do I pass them to BADS?
 
