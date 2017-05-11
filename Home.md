@@ -2,6 +2,13 @@
 
 This FAQ is under construction. Please check again in a few days or send me your question at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
+## Table of contents
+
+- [Installation](#installation)
+- [Input arguments](#input-arguments)
+- [Output arguments](#output-arguments)
+- [Noisy objective function](#noisy-objective-function)
+
 ## Installation
 
 - **Where can I download BADS?**
@@ -89,4 +96,32 @@ This FAQ is under construction. Please check again in a few days or send me your
   
 ## Output arguments
 
-## Inner workings
+## Noisy objective function
+
+- **What is a *noisy* objective function?**
+
+  A *noisy* (or *stochastic*) objective function is an objective that will return different results if evaluated twice at the same point `x`. A non-noisy objective function is *deterministic*.
+
+  For model fitting, objective functions can be noisy if the log likelihood is evaluated through simulation (e.g., via Monte Carlo methods).
+
+- **Why are noisy objective functions treated differently?**
+
+  For a deterministic objective, we assume that the goal is to minimize *f(x)*. For a noisy objective, we assume that the goal is to minimize the *expected value* of *f(x)*, also written as E[*f(x)*]. For this reason, BADS will not simply blindly trust whatever *f(x)* returns, but will do some internal computation to estimate E[*f(x)*] (effectively, smoothing the observed function values via a Gaussian process).
+
+  Incidentally, this means that ideally the function that you provide (and that computes the negative log likelihood) should be an *unbiased* estimator of the negative log likelihood, but this is a story for another time.
+
+- **Should I tell BADS that my objective is noisy?**
+
+  Please do so. Set `OPTIONS.UncertaintyHandling = 1` to tell BADS that the optimization is noisy.
+
+  If you forget about it, BADS will determine at initialization whether the provided objective is noisy, by evaluating it twice at `X0`. Note that this test can occasionally fail (about once every ten billion times).
+
+- **Can BADS handle any arbitrary amount of noise in the objective?**
+  
+  No. BADS works best if the standard deviation of the objective function, when evaluated in the vicinity of the solution, is of order `1` (this is the default assumption). If you approximately know the magnitude of the noise in the vicinity of the solution, you can help BADS by specifying it in advance (set `OPTIONS.NoiseSize = sigmaest`, where `sigmaest` is your estimate of the standard deviation).
+
+  If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1. Note that the noise farther away from the solution can be much larger, and this is okay.
+
+- **Does BADS assume that the noise is the same for all inputs?**
+
+  Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depends on the location.
