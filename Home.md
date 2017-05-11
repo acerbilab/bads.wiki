@@ -126,6 +126,11 @@ This FAQ is under construction. Please check again in a few days or send me your
   Infinities are never empirically meaningful, unless perhaps [if you are in a black hole](https://en.wikipedia.org/wiki/Cosmic_censorship_hypothesis).
   For this reason, support for infinite bounds might be removed in future versions of BADS.
 
+- #### Can I set `LB = UB` for some variable to fix it to a given value?
+
+  *Fixed* variables are not currently supported in BADS as we require `LB < UB` for all dimensions.
+  However, this is a reasonable request and fixed variables might be introduced in future versions (thanks to [Ronald van den Berg](http://www.ronaldvandenberg.org/) for the suggestion).
+
 - #### How do I choose `PLB` and `PUB`?
 
   `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
