@@ -8,7 +8,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   [Here](https://github.com/lacerbi/bads/archive/master.zip).
 
-- **Which toolboxes or external packages does BADS require?**
+- **Which MATLAB toolboxes or external packages does BADS require?**
 
   BADS does not require the separate installation of any external package. (BADS uses [GPML v3.6](http://www.gaussianprocess.org/gpml/code/matlab/doc/), which is already included in the installation bundle.)
 
