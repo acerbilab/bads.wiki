@@ -17,7 +17,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
-  - [How do I choose `PLB` and `PUB`?](https://github.com/lacerbi/bads/wiki#how-do-i-choose-plb-and-pub)
+  - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
   - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
@@ -93,6 +93,13 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   First of all, keep in mind that you should restart BADS from different starting points. Probably a minimum of ten, ideally dozens, depending on your problem.
 
+  We recommend to choose starting points mostly inside the plausible box bounded by `PLB` and `PUB`, for example
+  ```matlab
+  nvars = numel(PLB);
+  X0 = PLB + rand(1,nvars) .* (PUB - PLB);
+  ```
+  If you think that you would like to also draw points *outside* `PLB` and `PUB`, then by definition it means that your choice of `PLB` and `PUB` is too narrow (see also [below](#how-do-i-choose-plb-and-pub)).
+
 - #### How do I choose `LB` and `UB`?
 
   `LB` and `UB` are the *hard bounds* of the optimization. In theory, you could set them to the *mathematical* limits of 
@@ -123,11 +130,10 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
   range in which you would expect to find almost all solutions. The *plausible box* defined by `PLB` and `PUB` naturally 
-  represents a good region where to randomly draw starting points for the optimization (most of them). If you *really* have 
-  no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them equal to `LB` and `UB`, but this should 
-  not be the norm.
+  represents a good region where to randomly draw starting points for the optimization (see [above](#how-do-i-choose-the-starting-point-x0)). If you *really* have no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them 
+  equal to `LB` and `UB`, but this should not be the norm.
 
-  In the example above (see previous question about `LB` and `UB`), the plausible bounds for `sigma` (pointing motor noise) 
+  In the example above (see [previous question](how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing motor noise) 
   could go from a few pixels for `PLB` and several cm for `PUB`.
   
 ## Output arguments
