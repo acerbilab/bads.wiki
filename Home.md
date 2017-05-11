@@ -22,7 +22,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 - [Output arguments](#output-arguments)
   - [How is `FVAL` computed?](#how-is-fval-computed)
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
- - [What's in the undocumented outputs of BADS?](#whats-in-the-undocumented-outputs-of-bads)
+  - [What's in the undocumented outputs of BADS?](#whats-in-the-undocumented-outputs-of-bads)
 - [Noisy objective function](#noisy-objective-function)
   - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
   - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
