@@ -5,6 +5,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 ## Table of contents
 
 - [General](#general)
+  - [Which kind of problems is BADS suited for?](which-kind-of-problems-is-BADS-suited-for?)
 - [Installation](#installation)
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
@@ -13,7 +14,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## General
 
-- **Which kind of problems is BADS suited for?**
+- ### Which kind of problems is BADS suited for?
 
   We recommend BADS for problems in which:
   - the objective function landscape is *rough* (nonsmooth), typically due to numerical approximations or noise;
@@ -70,6 +71,9 @@ This FAQ is under construction. Please check again in a few days or send me your
   ```matlab
   X = bads(fun,X0,LB,UB,PLB,PUB,NONBCON,OPTIONS,data) 
   ```
+- **How do I choose the starting point `X0`?**
+
+  First of all, keep in mind that you should restart BADS from different starting points. Probably a minimum of ten, ideally dozens, depending on your problem.
 
 - **How do I choose `LB` and `UB`?**
 
