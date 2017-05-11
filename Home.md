@@ -5,7 +5,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 ## Table of contents
 
 - [General](#general)
-  - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-BADS-suited-for?)
+  - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-BADS-suited-for)
 - [Installation](#installation)
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
@@ -14,7 +14,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## General
 
-### Which kind of problems is BADS suited for?
+- ### Which kind of problems is BADS suited for?
 
   We recommend BADS for problems in which:
   - the objective function landscape is *rough* (nonsmooth), typically due to numerical approximations or noise;
