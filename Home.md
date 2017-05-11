@@ -234,7 +234,7 @@ This FAQ is under construction. If you have questions not covered here, please f
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
 
-  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#general)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
+  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
 
 - #### Are you planning to port BADS to other languages?
 
