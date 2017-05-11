@@ -20,7 +20,13 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [How do I choose `PLB` and `PUB`?](https://github.com/lacerbi/bads/wiki#how-do-i-choose-plb-and-pub)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
+  - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
+  - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
+  - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
+  - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
+  - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
 - [Miscellanea](#miscellanea)
+  - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
 
 ## General
 
