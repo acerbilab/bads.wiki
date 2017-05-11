@@ -1,0 +1,33 @@
+# Online documentation for Bayesian Adaptive Direct Search (BADS)
+
+## Input arguments
+
+- **How do I choose `LB` and `UB`?**
+
+  `LB` and `UB` are the *hard bounds* of the optimization. In theory you could set them as the *mathematical* limits of 
+  your variables. However, using the mathematical limits of a variable is a **bad** choice for optimization. Instead, 
+  we recommend to set them to no wider than their *physical* or *experimental* limits.
+
+  For example, suppose that you have a variable `sigma` that represents the standard deviation (SD) of the 
+  movement endpoint of a subject in task in which people are asked to rapidly touch targets on a screen. *Mathematically*, 
+  `sigma`, being a SD, could go from `0` to `Inf`. 
+  However, in this case, it is physically unrealistic that people would have no motor noise. Instead, we set as `LB` our 
+  experimental lower bound, e.g., the resolution of our motion tracker device, or one screen pixel. Similarly, it is 
+  physically impossible for people's pointing error to be larger than, say, the length of their forearms. In fact, we could 
+  set as `UB` the size of the screen.
+
+- **How do I choose `PLB` and `PUB`?**
+
+  `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
+  range in which you would expect to find almost all solutions. The *plausible box* defined by `PLB` and `PUB` naturally 
+  represents a good region where to randomly draw starting points for the optimization (most of them). If you *really* have 
+  no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them equal to `LB` and `UB`, but this should 
+  not be the norm.
+
+  In the example from the previous question, the plausible bounds for `sigma` (pointing motor noise) could go from a few 
+  pixels for `PLB` and several cm for `UB`.
+  
+
+## Output arguments
+
+## Inner workings
