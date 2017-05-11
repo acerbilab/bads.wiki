@@ -25,8 +25,8 @@ This FAQ is under construction. Please check again in a few days or send me your
 - **How do I choose `LB` and `UB`?**
 
   `LB` and `UB` are the *hard bounds* of the optimization. In theory, you could set them to the *mathematical* limits of 
-  your variables. However, using the mathematical limits of a variable is a **bad** choice for optimization. Instead, 
-  we recommend to set them to no wider than their *physical* or *experimental* limits.
+  your variables. However, using the mathematical limits of a variable is a [bad](https://youtu.be/jyaLZHiJJnE?t=7s) choice 
+  for optimization. Instead, we recommend to set them to no wider than their *physical* or *experimental* limits.
 
   For example, suppose that you have a parameter `sigma` that represents the standard deviation (SD) of the 
   movement endpoint of a subject in task in which people are asked to rapidly touch targets on a screen. *Mathematically*, 
@@ -37,7 +37,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   set as `UB` the size of the screen.
 
   Importantly, do **not** set `LB` to `0` for variables that can only be positive. Choose a small, *experimentally 
-  meaningful* number. Do *not* pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
+  meaningful* number. Do **not** pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
   justified in the context of your problem.
 
 - **Does BADS support (partially) unconstrained optimization?**
