@@ -161,6 +161,15 @@ This FAQ is under construction. Please check again in a few days or send me your
   substantial biases in `FVAL`, which could have catastrophic effects for model selection. 
   For this reason, we chose a more conservative approach for estimating `FVAL`.
 
+- #### How is `overhead` in `OUTPUT` defined?
+
+  This field of `OUTPUT` contains the *fractional overhead*, defined as (*total running time* / *total function time* - 1).
+  Typically, you would expect `overhead` to be (much) smaller than 1 for normal runs of BADS. If the overhead is larger 
+  than, say, 0.75, your problem affords fast evaluations and it is possible that it would benefit from other algorithms 
+  than BADS (such as `fmincon` or `cmaes`).
+
+  For BADS test problems and examples, you will find that the reported overhead is astronomical, which is expected since for demonstration purposes we are using simple analytical functions.
+
 - #### What's in the undocumented outputs of BADS?
 
   BADS currently has two undocumented outputs, `OPTIMSTATE` and `GPSTRUCT`. The former contains a large number of fields 
