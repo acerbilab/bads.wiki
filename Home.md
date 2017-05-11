@@ -31,6 +31,7 @@ This FAQ is under construction. If you have questions not covered here, please f
   - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
 - [Troubleshooting](#troubleshooting)
+  - [BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
   - [Are you planning to port BADS to other languages?](#are-you-planning-to-port-bads-to-other-languages)
