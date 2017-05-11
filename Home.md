@@ -20,6 +20,8 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
 - [Output arguments](#output-arguments)
+  - [How is `FVAL` computed?](#how-is-fval-computed)
+  - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
 - [Noisy objective function](#noisy-objective-function)
   - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
   - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
@@ -155,7 +157,8 @@ This FAQ is under construction. Please check again in a few days or send me your
   Glad that you ask. Yes, in theory we could use the Gaussian process (GP) mean prediction at `X`. In fact, that is what we 
   did for the benchmark described in the BADS paper. However, the GP prediction can occasionally fail, sometimes subtly. 
   While this mismatch is not a major problem *during* optimization, it could potentially introduce hard-to-detect but 
-  substantial biases in `FVAL`. For this reason, we chose a more conservative approach for estimating `FVAL`.
+  substantial biases in `FVAL`, which could have catastrophic effects for model selection. 
+  For this reason, we chose a more conservative approach for estimating `FVAL`.
 
 ## Noisy objective function
 
