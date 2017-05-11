@@ -1,4 +1,4 @@
-# Online documentation for Bayesian Adaptive Direct Search (BADS)
+# BADS: Frequently Asked Questions
 
 ## Input arguments
 
