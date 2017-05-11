@@ -1,5 +1,8 @@
 # BADS: Frequently Asked Questions
 
+This FAQ is under construction.
+
+
 ## Input arguments
 
 - **How do I choose `LB` and `UB`?**
