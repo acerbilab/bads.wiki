@@ -9,6 +9,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
+- [Miscellanea](#miscellanea)
 
 ## General
 
@@ -21,7 +22,6 @@ This FAQ is under construction. Please check again in a few days or send me your
   - the number of input parameters is up to about `D = 15` (*maybe* `20`).
 
   If your objective function is fully analytical, BADS is most likely not suited for your problem. In that case, we recommend that you compute derivatives and use a gradient-based optimizer (and even consider computing the full posterior via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization).
-
 
 ## Installation
 
@@ -139,3 +139,10 @@ This FAQ is under construction. Please check again in a few days or send me your
 - **Does BADS assume that the noise is the same for all inputs?**
 
   Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depend on the location.
+
+## Miscellanea
+
+- **This is interesting, but shouldn't we ideally compute full posterior distributions?**
+
+  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#general)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
+
