@@ -1,6 +1,6 @@
 # BADS: Frequently Asked Questions
 
-This FAQ is under construction. Please check again in a few days or send me your question at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
+This FAQ is under construction. If you have questions not covered here, please feel free to ask me at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
 ## Table of contents
 
@@ -32,6 +32,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
+  
 
 ## General
 
@@ -214,3 +215,7 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#general)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
 
+- #### Are you planning to port BADS to other languages?
+
+  There is the plan to port BADS to Python, although there is no roadmap for that yet. It will depend on several factors, 
+  primarily whether I can find someone to help me along the way.
