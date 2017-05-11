@@ -30,6 +30,7 @@ This FAQ is under construction. If you have questions not covered here, please f
   - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
   - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
+- [Troubleshooting](#troubleshooting)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
   - [Are you planning to port BADS to other languages?](#are-you-planning-to-port-bads-to-other-languages)
@@ -208,6 +209,25 @@ This FAQ is under construction. If you have questions not covered here, please f
 - #### Does BADS assume that the noise is the same for all inputs?
 
   Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depend on the location.
+
+## Troubleshooting
+
+- #### BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
+
+  This error means that your objective function has returned `Inf`, `NaN`, or a complex number. You should check your code 
+  and understand why it returned a non-finite or complex value.
+
+  `Inf`s and `NaN`s often arise because there are outcomes in your dataset (e.g., responses in a trial) to which 
+  the tested model assigns a probability of `0` (usually due to numerical truncation). `log(0)` yields `-Inf`, 
+  which is then propagated. In these cases, we recommend to make the model more robust by forcing all outcomes (e.g., the 
+  likelihood associated with each trial) to have a minimum non-null probability, such as `sqrt(eps)` or some other small 
+  value. This should not be necessary if the model already includes a non-zero *lapse rate*.
+
+  Complex numbers usually arise because you are taking either a `log` or a `sqrt` of a negative number (of a quantity that 
+  should not be negative). You might be setting wrong bounds for your variables, or maybe there are indexing issues.
+
+  Note that some MATLAB optimizers, such as `fmincon`, are robust to `Inf`s and `NaN`s and just keep going, avoiding the 
+  problematic region. However, we believe this is dangerous as it might hide deeper issues with the model implementation.
 
 ## Miscellanea
 
