@@ -1,3 +1,5 @@
+# BADS FAQ
+
 - [General](#general)
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
