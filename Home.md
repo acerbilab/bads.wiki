@@ -32,7 +32,7 @@ This FAQ is under construction. If you have questions not covered here, please f
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
-  
+  - [Are you planning to port BADS to other languages?](#are-you-planning-to-port-bads-to-other-languages)
 
 ## General
 
