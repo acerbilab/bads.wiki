@@ -17,6 +17,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
+  - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
