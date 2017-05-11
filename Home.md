@@ -4,10 +4,24 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## Table of contents
 
+- [General](#general)
 - [Installation](#installation)
 - [Input arguments](#input-arguments)
 - [Output arguments](#output-arguments)
 - [Noisy objective function](#noisy-objective-function)
+
+## General
+
+- **Which kind of problems is BADS suited for?**
+
+  We recommend BADS for problems in which:
+  - the objective function landscape is *rough* (nonsmooth), typically due to numerical approximations or noise;
+  - the objective function is moderately expensive to compute (e.g., more than 0.1 s per function evaluation);
+  - the gradient is unavailable;
+  - the number of input parameters is up to about `D = 15` (*maybe* `20`).
+
+  If your objective function is fully analytical, BADS is most likely not suited for your problem. You should compute derivatives and use a gradient-based optimizer (and even consider computing the full posterior via Markov Chain Monte Carlo, instead of getting only a point estimate via optimization).
+
 
 ## Installation
 
