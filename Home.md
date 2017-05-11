@@ -2,6 +2,20 @@
 
 This FAQ is under construction. Please check again in a few days or send me your question at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
+## Installation
+
+- **Where can I download BADS?**
+
+  [Here](https://github.com/lacerbi/bads/archive/master.zip).
+
+- **Which toolboxes or external packages does BADS require?**
+
+  BADS does not require the separate installation of any external package. (BADS uses [GPML v3.6](http://www.gaussianprocess.org/gpml/code/matlab/doc/), which is already included in the installation bundle.)
+
+  BADS *should* run with only a bare installation of MATLAB, although having the MATLAB Optimization Toolbox would speed 
+  things up. If you find that BADS crashes because MATLAB requires a toolbox that you do not have available, please let me 
+  know by writing at <luigi.acerbi@nyu.edu>, I might have missed some dependency.
+
 ## Input arguments
 
 - **My target function requires additional data/inputs. How do I pass them to BADS?**
