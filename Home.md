@@ -8,13 +8,16 @@
   your variables. However, using the mathematical limits of a variable is a **bad** choice for optimization. Instead, 
   we recommend to set them to no wider than their *physical* or *experimental* limits.
 
-  For example, suppose that you have a variable `sigma` that represents the standard deviation (SD) of the 
+  For example, suppose that you have a parameter `sigma` that represents the standard deviation (SD) of the 
   movement endpoint of a subject in task in which people are asked to rapidly touch targets on a screen. *Mathematically*, 
   `sigma`, being a SD, could go from `0` to `Inf`. 
   However, in this case, it is physically unrealistic that people would have no motor noise. Instead, we set as `LB` our 
   experimental lower bound, e.g., the resolution of our motion tracker device, or one screen pixel. Similarly, it is 
   physically impossible for people's pointing error to be larger than, say, the length of their forearms. In fact, we could 
   set as `UB` the size of the screen.
+
+  Importantly, do **not** set `LB` to `0` for variables that can only be positive. Choose a small, *experimentally 
+  meaningful* number. Do *not* pick extremely small numbers such as `eps` (which is about `1e-16`).
 
 - **How do I choose `PLB` and `PUB`?**
 
