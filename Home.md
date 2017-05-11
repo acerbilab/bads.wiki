@@ -4,7 +4,7 @@
 
 - **How do I choose `LB` and `UB`?**
 
-  `LB` and `UB` are the *hard bounds* of the optimization. In theory you could set them as the *mathematical* limits of 
+  `LB` and `UB` are the *hard bounds* of the optimization. In theory, you could set them to the *mathematical* limits of 
   your variables. However, using the mathematical limits of a variable is a **bad** choice for optimization. Instead, 
   we recommend to set them to no wider than their *physical* or *experimental* limits.
 
@@ -17,7 +17,8 @@
   set as `UB` the size of the screen.
 
   Importantly, do **not** set `LB` to `0` for variables that can only be positive. Choose a small, *experimentally 
-  meaningful* number. Do *not* pick extremely small numbers such as `eps` (which is about `1e-16`).
+  meaningful* number. Do *not* pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
+  justified in the context of your problem.
 
 - **How do I choose `PLB` and `PUB`?**
 
