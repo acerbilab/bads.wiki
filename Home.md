@@ -16,6 +16,10 @@ This FAQ is under construction. Please check again in a few days or send me your
   things up. If you find that BADS crashes because MATLAB requires a toolbox that you do not have available, please let me 
   know by writing at <luigi.acerbi@nyu.edu>, I might have missed some dependency.
 
+- **I am having trouble installing BADS. Can you help?**
+
+  Sure. The BADS installation should be pretty straightforward, so write me in detail which problem you are having.
+
 ## Input arguments
 
 - **My target function requires additional data/inputs. How do I pass them to BADS?**
