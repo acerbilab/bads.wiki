@@ -12,7 +12,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   - [I am having trouble installing BADS. Can you help?](#i-am-having-trouble-installing-bads-can-you-help)
 - [Input arguments](#input-arguments)
   - [What is the objective function?](#what-is-the-objective-function)
-  - [Why the negative log likelihood?](#why-the-negative-log-likelihood)
+  - [Why the *negative* log likelihood?](#why-the-negative-log-likelihood)
   - [My objective function requires additional data/inputs. How do I pass them to BADS?](#my-objective-function-requires-additional-datainputs-how-do-i-pass-them-to-bads)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
