@@ -40,6 +40,14 @@ This FAQ is under construction. Please check again in a few days or send me your
   meaningful* number. Do *not* pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
   justified in the context of your problem.
 
+- **Does BADS support (partially) unconstrained optimization?**
+
+  Yes and no. You can specify that a variable is (partially) unconstrained by setting its hard bounds to `-Inf` or `Inf`. 
+  
+  However, we encourage users to always set finite, empirically meaningful hard bounds (see the previous question).
+  Infinities are never empirically meaningful, unless perhaps [if you are in a black hole](https://en.wikipedia.org/wiki/Cosmic_censorship_hypothesis).
+  For this reason, support for infinite bounds might be removed in future versions of BADS.
+
 - **How do I choose `PLB` and `PUB`?**
 
   `PLB` and `PUB` are the *plausible* (or *reasonable*) bounds of the optimization. Set them by thinking of a plausible 
