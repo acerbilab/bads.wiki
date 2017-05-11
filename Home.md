@@ -20,7 +20,19 @@ This FAQ is under construction. Please check again in a few days or send me your
 
 ## Input arguments
 
-- **My target function requires additional data/inputs. How do I pass them to BADS?**
+- **What is the objective function?**
+
+  The *objective* or *target* function is the function that you want BADS to minimize. It is specified by a function handle 
+  `fun`. 
+
+  For a typical model-fitting problem, `fun` is a function that computes the negative log likelihood of an input parameter 
+  vector `x`, for a given dataset and model.
+
+- **Why the *negative* log likelihood?**
+
+  Because in the typical model-fitting scenario we want to [maximize the likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). Which is the same as maximizing the log likelihood. Which is the same as minimizing minus the log likelihood, *aka* the negative log likelihood.
+
+- **My objective function requires additional data/inputs. How do I pass them to BADS?**
 
   Suppose that your function takes two inputs, `fun(x,data)`.
 
