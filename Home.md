@@ -133,7 +133,7 @@ This FAQ is under construction. Please check again in a few days or send me your
   represents a good region where to randomly draw starting points for the optimization (see [above](#how-do-i-choose-the-starting-point-x0)). If you *really* have no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them 
   equal to `LB` and `UB`, but this should not be the norm.
 
-  In the example above (see [previous question](how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing motor noise) 
+  In the example above (see [previous question](#how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing motor noise) 
   could go from a few pixels for `PLB` and several cm for `PUB`.
   
 ## Output arguments
