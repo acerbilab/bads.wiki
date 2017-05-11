@@ -165,7 +165,8 @@ This FAQ is under construction. Please check again in a few days or send me your
 
   BADS currently has two undocumented outputs, `OPTIMSTATE` and `GPSTRUCT`. The former contains a large number of fields 
   related to the state of the optimization, whereas the latter contains information about the GP model. As of now, these 
-  structs are returned for debugging purposes. Future versions of BADS might change the interface for these outputs.
+  structs are returned for debugging purposes, but we are not providing explicit support. 
+  Future versions of BADS might change the interface or the internal structure of these outputs.
 
 ## Noisy objective function
 
