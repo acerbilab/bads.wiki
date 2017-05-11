@@ -1,0 +1,1 @@
+[Go back to top](https://github.com/lacerbi/bads/wiki#bads-frequently-asked-questions)
