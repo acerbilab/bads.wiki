@@ -1,9 +1,26 @@
 # BADS: Frequently Asked Questions
 
-This FAQ is under construction.
-
+This FAQ is under construction. Please check again in a few days or send me your question at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
 ## Input arguments
+
+- **My target function requires additional data/inputs. How do I pass them to BADS?**
+
+  Suppose that your function takes two inputs, `fun(x,data)`.
+
+  The first solution consists of defining a new function handle
+  ```matlab
+  funwdata = @(x) fun(x,data);
+  ```
+  where `data` has been defined before in the code. Now you can optimize `funwdata`, which takes a single input. Note that 
+  a *copy* of  `data` is embedded in `funwdata`. If you subsequently make any change to the original `data`, you will need 
+  to redefine the function handle if you want the changes to reflect in the optimization.
+
+  Alternatively, `bads` can take additional inputs after `OPTIONS` (the eight argument). Any additional input is passed to 
+  the objective function. In this case, you would write
+  ```matlab
+  X = bads(fun,X0,LB,UB,PLB,PUB,NONBCON,OPTIONS,data) 
+  ```
 
 - **How do I choose `LB` and `UB`?**
 
