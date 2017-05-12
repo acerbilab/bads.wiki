@@ -31,6 +31,9 @@ This FAQ is under construction. If you have questions not covered here, please f
   - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
   - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
+- [Display](#display)
+  - [What are the quantities displayed by BADS during optimization?](#what-are-the-quantities-displayed-by-bads-during-optimization)
+  - [Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?](#sometimes-as-actions-during-optimization-i-read-train-fail-what-does-it-mean)
 - [Troubleshooting](#troubleshooting)
   - [BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
 - [Miscellanea](#miscellanea)
@@ -235,7 +238,7 @@ This FAQ is under construction. If you have questions not covered here, please f
     - the current optimization stage and method (POLL or SEARCH, search type, and whether the are successful);
     - additional actions (such as re-training the Gaussian process).
 
-   If the objective function is noisy, instead of `f(x)` BADS will report the expected value `E[f(x)]` and its standard deviation `SD[f(x)]` at the incumbent, both estimated via the current Gaussian process model.
+   If the objective function is [noisy](#noisy-objective-function), instead of `f(x)` BADS will report the expected value `E[f(x)]` and its standard deviation `SD[f(x)]` at the incumbent, both estimated via the current Gaussian process model.
 
 - #### Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?
 
