@@ -137,8 +137,8 @@ This FAQ is under construction. If you have questions not covered here, please f
 
 - #### Can I set `LB = UB` for some variable to fix it to a given value?
 
-  *Fixed* variables are not currently supported in BADS as we require `LB < UB` for all dimensions.
-  However, this is a reasonable request and fixed variables might be introduced in future versions (thanks to [Ronald van den Berg](http://www.ronaldvandenberg.org/) for the suggestion).
+  Yes, you can. *Fixed* variables are variables for which `X0`,`LB`,`UB`,`PLB`, and `PUB` are all equal. 
+  These variables will become constants, and BADS will internally run on an optimization problem with reduced dimensionality.
 
 - #### How do I choose `PLB` and `PUB`?
 
