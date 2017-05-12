@@ -19,6 +19,7 @@ This FAQ is under construction. If you have questions not covered here, please f
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
+  - [How do I prevent BADS from evaluating certain inputs or regions of input space?](#how-do-i-prevent-bads-from-evaluating-certain-inputs-or-regions-of-input-space)
 - [Output arguments](#output-arguments)
   - [How is `FVAL` computed?](#how-is-fval-computed)
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
@@ -156,8 +157,8 @@ This FAQ is under construction. If you have questions not covered here, please f
 
   Do **not** have `FVAL(X)` return `Inf` or `NaN` for invalid inputs. BADS would simply crash (see [this question](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)). 
 
-  Absolutely do **not** have `FVAL(X)` return an arbitrarily large number to enforce BADS to avoid certain regions. 
-  This strategy seems innocent enough, but in fact it completely cripples BADS by making its models of the objective 
+  Absolutely do **NOT** have `FVAL(X)` return an arbitrarily large number to enforce BADS to avoid certain regions. 
+  This strategy may seem innocent enough, but in fact it completely cripples BADS by making its models of the objective 
   function nonsensical.
 
 ## Output arguments
