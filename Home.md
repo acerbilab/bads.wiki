@@ -223,6 +223,24 @@ This FAQ is under construction. If you have questions not covered here, please f
 
   Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depend on the location.
 
+## Display
+
+- #### What are the quantities displayed by BADS during optimization?
+
+  If `OPTIONS.Display` is set to `iter`, BADS displays the traces of several optimization quantities:
+    - the `iteration` number;
+    - the number of objective function evaluations `f-count`; 
+    - the value of `f(x)` at the *incumbent* (current point); 
+    - the normalized `MeshScale` size (that is, the POLL size parameter normalized to the [*plausible box*](#how-do-i-choose-plb-and-pub));
+    - the current optimization stage and method (POLL or SEARCH, search type, and whether the are successful);
+    - additional actions (such as re-training the Gaussian process).
+
+   If the objective function is noisy, instead of `f(x)` BADS will report the expected value `E[f(x)]` and its standard deviation `SD[f(x)]` at the incumbent, both estimated via the current Gaussian process model.
+
+- #### Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?
+
+  It means that BADS was unable to refit the Gaussian process model to the current local training set, usually due to numerical issues. Occasional failures are not reason of concern, in particular at the beginning or towards the end of the optimization. However, if a large number of training attempts are systematically failing, it might mean that BADS is having trouble. Sometimes this can be fixed by changing the problem parameterization, or perhaps there are other issues with the model.
+
 ## Troubleshooting
 
 - #### BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
