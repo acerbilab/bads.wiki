@@ -146,9 +146,13 @@ This FAQ is under construction. If you have questions not covered here, please f
   represents a good region where to randomly draw starting points for the optimization (see [above](#how-do-i-choose-the-starting-point-x0)). If you *really* have no idea about a plausible range, you can leave `PLB` or `PUB` empty, or set them 
   equal to `LB` and `UB`, but this should not be the norm.
 
-  In the example above (see [previous question](#how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing motor noise) 
-  could go from a few pixels for `PLB` and several cm for `PUB`.
+  In the example above (see [previous question](#how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing 
+  motor noise) could go from a few pixels for `PLB` and several cm for `PUB`.
   
+- #### How do I prevent BADS to evaluate certain inputs or region of input space?
+
+- #### 
+
 ## Output arguments
 
 - #### How is `FVAL` computed?
