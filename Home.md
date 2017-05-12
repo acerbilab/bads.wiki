@@ -149,9 +149,16 @@ This FAQ is under construction. If you have questions not covered here, please f
   In the example above (see [previous question](#how-do-i-choose-lb-and-ub)), the plausible bounds for `sigma` (pointing 
   motor noise) could go from a few pixels for `PLB` and several cm for `PUB`.
   
-- #### How do I prevent BADS to evaluate certain inputs or region of input space?
+- #### How do I prevent BADS from evaluating certain inputs or regions of input space?
 
-- #### 
+  If these regions can be identified by coordinate-wise ranges, use `LB` and `UB`. Otherwise, use the *barrier function* 
+  `NONBCON` (non-bound constraints). Set `NONBCON` to return values greater than `0` for non-allowed values of `X`.
+
+  Do **not** have `FVAL(X)` return `Inf` or `NaN` for invalid inputs. BADS would simply crash (see [this question](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)). 
+
+  Absolutely do **not** have `FVAL(X)` return an arbitrarily large number to enforce BADS to avoid certain regions. 
+  This strategy seems innocent enough, but in fact it completely cripples BADS by making its models of the objective 
+  function nonsensical.
 
 ## Output arguments
 
