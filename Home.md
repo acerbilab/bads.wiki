@@ -7,6 +7,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - [General](#general)
   - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-bads-suited-for)
+  - [The performance of BADS reported in the paper is impressive. Did you cherry-pick the examples?]()
 - [Installation](#installation)
   - [Where can I download BADS?](#where-can-i-download-bads)
   - [Which MATLAB toolboxes or external packages does BADS require?](#which-matlab-toolboxes-or-external-packages-does-bads-require)
@@ -53,7 +54,19 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 15` (*maybe* `20`).
 
-  If your objective function is fully analytical, BADS is most likely not suited for your problem. In that case, we recommend that you compute derivatives and use a gradient-based optimizer (and even consider computing the full posterior via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization).
+  If your objective function is fully analytical, BADS is most likely not suited for your problem (see below).
+
+- #### The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?
+
+  No, but we did select projects that we thought BADS would have been [suitable for](#which-kind-of-problems-is-bads-suited-for).
+
+- #### What do I do if BADS is not suited for my problem?
+
+  If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
+  If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
+
+  In these cases, you should also consider computing the full posterior via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
+
 
 ## Installation
 
