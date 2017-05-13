@@ -55,7 +55,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - the gradient is unavailable;
   - the number of input parameters is up to about `D = 15` (*maybe* `20`).
 
-  If your objective function is fully analytical, BADS is most likely not suited for your problem (see below).
+  If your objective function is fully analytical, BADS is most likely not suited for your problem (see [below](#what-do-i-do-if-bads-is-not-suited-for-my-problem)).
 
 - #### The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?
 
