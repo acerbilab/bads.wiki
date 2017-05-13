@@ -7,7 +7,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - [General](#general)
   - [Which kind of problems is BADS suited for?](#which-kind-of-problems-is-bads-suited-for)
-  - [The performance of BADS reported in the paper is impressive. Did you cherry-pick the examples?]()
+  - [The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?](#the-performance-of-bads-on-the-real-model-fitting-problems-reported-in-the-paper-is-remarkable-did-you-cherry-pick-the-results)
+  - [What do I do if BADS is not suited for my problem?](#what-do-i-do-if-bads-is-not-suited-for-my-problem)
 - [Installation](#installation)
   - [Where can I download BADS?](#where-can-i-download-bads)
   - [Which MATLAB toolboxes or external packages does BADS require?](#which-matlab-toolboxes-or-external-packages-does-bads-require)
