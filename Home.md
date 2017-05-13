@@ -1,6 +1,6 @@
 # BADS: Frequently Asked Questions
 
-This FAQ is in constant expansion.
+This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
 ## Table of contents
@@ -63,7 +63,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### What do I do if BADS is not suited for my problem?
 
-  If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
+  If the objective function is smooth and analytical, I would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
   If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
 
   In these cases, you may also [consider computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions) via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
@@ -139,7 +139,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   movement endpoint of a subject in task in which people are asked to rapidly touch targets on a screen. *Mathematically*, 
   `sigma`, being a SD, could go from `0` to `Inf`. 
   However, in this case, it is physically unrealistic that people would have no motor noise. Instead, we set as `LB` our 
-  experimental lower bound, e.g., the resolution of our motion tracker device, or one screen pixel. Similarly, it is 
+  experimental lower bound, e.g., the resolution of our motion tracker device, or maybe one screen pixel. Similarly, it is 
   physically impossible for people's pointing error to be larger than, say, the length of their forearms. In fact, we could 
   set as `UB` the size of the screen.
 
