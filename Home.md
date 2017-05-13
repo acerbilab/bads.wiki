@@ -59,14 +59,14 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?
 
-  No, but we did select projects that we thought BADS would have been [suitable for](#which-kind-of-problems-is-bads-suited-for).
+  No, but we selected projects that we thought BADS would have been [suitable for](#which-kind-of-problems-is-bads-suited-for).
 
 - #### What do I do if BADS is not suited for my problem?
 
-  If the objective function is smooth and analytical, I would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
+  If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
   If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
 
-  In these cases, you may also [consider computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions) via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
+  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions) via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
 
 
 ## Installation
@@ -79,7 +79,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   BADS does not require the separate installation of any external package. (BADS uses [GPML v3.6](http://www.gaussianprocess.org/gpml/code/matlab/doc/), which is already included in the installation bundle.)
 
-  BADS should run with only a bare installation of MATLAB, although having the MATLAB [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ would speed things up for the optimization of the Gaussian process hyperparameters.
+  BADS runs with a bare installation of MATLAB (no other toolboxes required).
+  Having the MATLAB [Optimization Toolbox](https://www.mathworks.com/products/optimization.html)™ speeds things up for the optimization of the Gaussian process hyperparameters.
 
 - #### I am having trouble installing BADS. Can you help?
 
@@ -173,7 +174,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### How do I prevent BADS from evaluating certain inputs or regions of input space?
 
   If these regions can be identified by coordinate-wise ranges, use `LB` and `UB`. Otherwise, use the *barrier function* 
-  `NONBCON` (non-bound constraints). Set `NONBCON` to return values greater than `0` for non-allowed values of `X`.
+  `NONBCON(X)` (non-bound constraints). Set `NONBCON` to return values greater than `0` for non-allowed values of `X`.
 
   Do **not** have `FVAL(X)` return `Inf` or `NaN` for invalid inputs. BADS would simply crash (see [this question](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)). 
 
@@ -191,8 +192,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?
 
-  Glad that you ask. Yes, in theory we could use the Gaussian process (GP) mean prediction at `X`. In fact, that is what we 
-  did for the benchmark described in the BADS paper. However, the GP prediction can occasionally fail, sometimes subtly. 
+  Glad that you asked. Yes, in theory we could use the Gaussian process (GP) mean prediction at `X`.
+  However, the GP prediction can occasionally fail, sometimes subtly. 
   While this mismatch is not a major problem *during* optimization, it could potentially introduce hard-to-detect but 
   substantial biases in `FVAL`, which could have catastrophic effects for model selection. 
   For this reason, we chose a more conservative approach for estimating `FVAL`.
@@ -210,7 +211,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   BADS currently has two undocumented outputs, `OPTIMSTATE` and `GPSTRUCT`. The former contains a large number of fields 
   related to the state of the optimization, whereas the latter contains information about the GP model. As of now, these 
-  structs are returned for debugging purposes, but we are not providing explicit support. 
+  structs are returned for debugging purposes, and we are not providing explicit support. 
   Future versions of BADS might change the interface or the internal structure of these outputs.
 
 ## Noisy objective function
