@@ -1,6 +1,7 @@
 # BADS: Frequently Asked Questions
 
-This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
+This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion, like the universe.
+
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@nyu.edu (putting 'BADS' in the subject of the email).
 
 ## Table of contents
