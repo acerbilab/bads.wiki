@@ -269,13 +269,20 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Note that some MATLAB optimizers, such as `fmincon`, are robust to `Inf`s and `NaN`s and just keep going, avoiding the 
   problematic region. However, we believe this is dangerous as it might hide deeper issues with the model implementation.
 
+- #### During optimization I received a warning that `The mesh attempted to expand above maximum size too many times`. What does it mean?
+
+  It means that *probably* your `PLB` or `PUB` bounds are too narrow; try widening them.
+  If these are already as wide as `LB` and `UB`, it might be that your hard bounds are too narrow.
+
+  If you do not think that this is the case, you can disable this warning by setting `OPTIONS.MeshOverflowsWarning = Inf`.
+
 ## Miscellanea
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
 
-  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models.
+  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models. Stay tuned.
 
 - #### Are you planning to port BADS to other languages?
 
-  There is the plan to port BADS to Python, although there is no roadmap for that yet. It will depend on several factors, 
+  There is a plan to port BADS to Python, although there is no roadmap for that yet. It will depend on several factors, 
   primarily whether I can find someone to help me along the way.
