@@ -23,6 +23,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
   - [How do I prevent BADS from evaluating certain inputs or regions of input space?](#how-do-i-prevent-bads-from-evaluating-certain-inputs-or-regions-of-input-space)
+  - [Does BADS support integer constraints?](#does-bads-support-integer-constraints)
 - [Output arguments](#output-arguments)
   - [How is `FVAL` computed?](#how-is-fval-computed)
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
@@ -187,7 +188,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   No, the current version of BADS does not support integer constraints (that is, variables forced to be integers). However, 
   this feature might be supported in future versions of BADS.
 
-  As a simple fix, suppose you have one integer variable `m`, you could adopt the following hack:
+  In the meanwhile, as a simple fix, you could adopt the following hack if you have a single integer variable `m`:
 
     - make the parameter `m` continuous for the purpose of optimization;
     - for a given parameter vector, evaluate separately the log likelihood at `floor(m)` and `ceil(m)`; 
