@@ -195,7 +195,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
     - return the linearly interpolated value of the log likelihood;
     - at the end of the optimization, either return `round(m)`, or evaluate your function (several times, if noisy) at both `floor(m)` and `ceil(m)` and pick the best.
 
-   Note that this will double the cost of each evaluation, so it is worth only if alternative solutions (such as looping over all values of `m` would be computationally more expensive). Finally, this approach makes sense only if `m` is truly an integer (ordered and with an underlying metric), as opposed to merely a categorical variable.
+   Note that this will double the cost of each evaluation, so it is worth only if alternative solutions (such as looping over all values of `m`) would be computationally more expensive. Finally, this approach makes sense only if `m` is truly an integer (ordered and with an underlying metric), as opposed to merely a categorical variable.
 
 ## Output arguments
 
