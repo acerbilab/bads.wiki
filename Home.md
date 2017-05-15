@@ -186,7 +186,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### Does BADS support integer constraints?
 
   No, the current version of BADS does not support integer constraints (that is, variables forced to be integers). However, 
-  this feature might be supported in future versions of BADS.
+  this feature might be included in future versions of BADS.
 
   In the meanwhile, as a simple fix, you could adopt the following hack if you have a single integer variable `m`:
 
