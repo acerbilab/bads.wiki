@@ -182,6 +182,20 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   This strategy may seem innocent enough, but in fact it completely cripples BADS by making its models of the objective 
   function nonsensical.
 
+- #### Does BADS support integer constraints?
+
+  No, the current version of BADS does not support integer constraints (that is, variables forced to be integers). However, 
+  this feature might be supported in future versions of BADS.
+
+  As a simple fix, suppose you have one integer variable `m`, you could adopt the following hack:
+
+    - make the parameter `m` continuous for the purpose of optimization;
+    - for a given parameter vector, evaluate separately the log likelihood at `floor(m)` and `ceil(m)`; 
+    - return the linearly interpolated value of the log likelihood;
+    - at the end of the optimization, either return `round(m)`, or evaluate your function (several times, if noisy) at both `floor(m)` and `ceil(m)` and pick the best.
+
+   Note that this will double the cost of each evaluation, so it is worth only if alternative solutions (such as looping over all values of `m` would be computationally more expensive). Finally, this approach makes sense only if `m` is truly an integer (ordered and with an underlying metric), as opposed to merely a categorical variable.
+
 ## Output arguments
 
 - #### How is `FVAL` computed?
