@@ -58,7 +58,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   If your objective function is fully analytical, BADS is most likely not suited for your problem (see [below](#what-do-i-do-if-bads-is-not-suited-for-my-problem)).
 
-- #### The performance of BADS on the real model-fitting problems reported in the paper is remarkable. Did you cherry-pick the results?
+- #### The performance of BADS on the real model-fitting problems reported in the [paper](https://arxiv.org/abs/1705.04405) is remarkable. Did you cherry-pick the results?
 
   No, but we selected projects that we thought BADS would have been [suitable for](#which-kind-of-problems-is-bads-suited-for).
 
