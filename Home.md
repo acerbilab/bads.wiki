@@ -307,6 +307,18 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   If you do not think that this is the case, you can disable this warning by setting `OPTIONS.MeshOverflowsWarning = Inf`.
 
+- #### I am passing a `NONBCON` function handle to BADS, but I get an error that `NONBCON should be a function handle that takes a matrix X as input and returns a column vector of bound violations`. What am I doing wrong?
+
+  Most likely, your `NONBCON` accepts only a *vector* input and returns a scalar, whereas you should be sure that it takes a *matrix* input, and returns a vector of constraint violations. 
+
+  For example, suppose that your input variables need to be ordered, such that `X(1) <= X(2)` and `X(2) <= X(3)`. Then you 
+  should set
+  ```matlab
+  NONBCON = @(X) X(:,1) > X(:,2) | X(:,2) > X(:,3);
+  ```
+  whereas `NONBCON = @(X) X(1) > X(2) | X(2) > X(3)` would yield an error.
+
+
 ## Miscellanea
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
