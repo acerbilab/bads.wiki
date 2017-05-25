@@ -319,6 +319,12 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   ```
   whereas `NONBCON = @(X) X(1) > X(2) | X(2) > X(3)` would yield an error.
 
+- #### I have been running BADS with a *deterministic* objective function from the *same* starting point, but I get different results each time. Is something wrong?
+
+  Nothing is wrong per se. BADS is a stochastic optimizer, so results may differ between different runs, even with the same initial condition `X0`. If the returned `FVAL` varies *substantially* across runs from the same starting point, it might be a sign that your function landscape is particularly difficult. If `FVAL` is similar across runs, but the returned optimum `X` varies substantially, it is a sign that your function has a plateau or ridge, with trade-offs between parameters.
+
+  If you want to have reproducible results (and this advice applies beyond BADS), we recommend to fix MATLAB's random seed to some known quantity via `rng` (e.g., the run number).
+
 
 ## Miscellanea
 
