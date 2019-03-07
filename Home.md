@@ -245,6 +245,14 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Incidentally, this means that ideally the function that you provide (and that computes the negative log likelihood) should be an *unbiased* estimator of the negative log likelihood, but this is a story for another time.
 
+- #### Can I make a noisy objective function deterministic by fixing the noise process?
+
+  Well, technically yes, you *could* make a noisy objective function deterministic by fixing the random seed (e.g., via `rng`) every time you call it. However, this fix does not really solve the problem, because you are not eliminating the noise in the function observations. In fact, if you do it naively, you might be adding unwanted bias to your fits.
+
+  Thus, it is *not* recommended to 'fix' the noise this way (by fixing the random seed at each function call). Instead, let your function be stochastic, and let BADS deal with it. 
+
+  Note that this is different from setting the random seed *once* at the beginning of an optimization run, for the sake of reproducibility, which is recommended as good practice.
+
 - #### Should I tell BADS that my objective is noisy?
 
   Please do so. Set `OPTIONS.UncertaintyHandling = 1` to tell BADS that the optimization is noisy.
