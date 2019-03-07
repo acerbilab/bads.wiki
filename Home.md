@@ -32,6 +32,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - [Noisy objective function](#noisy-objective-function)
   - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
   - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
+  - [Can I make a noisy objective function deterministic by fixing the noise process?](#can-i-make-a-noisy-objective-function-deterministic-by-fixing-the-noise-process)
   - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
   - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
