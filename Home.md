@@ -47,6 +47,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [I have been running BADS with a deterministic objective function from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-bads-with-a-deterministic-objective-function-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
+  - [Can BADS return an approximate posterior, e.g. by computing the Hessian at the optimum?](#can-bads-return-an-approximate-posterior-eg-by-computing-the-hessian-at-the-optimum)
   - [Are you planning to port BADS to other languages?](#are-you-planning-to-port-bads-to-other-languages)
 
 ## General
