@@ -71,8 +71,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
   If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
 
-  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions) via Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/), instead of getting only a point estimate via optimization.
-
+  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions), instead of getting only a point estimate via optimization. To this end, you could use Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/). Alternatively, we developed a method to compute approximate posterior distributions, [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), which can be used in synergy with BADS.
 
 ## Installation
 
