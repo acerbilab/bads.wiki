@@ -340,7 +340,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
 
-  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior can be a challenging task. Fitting models via maximum-likelihood is a feasible alternative (other approaches would instead fit an approximate posterior, e.g., via variational inference). Still, this is an open problem. We are currently working on an off-the-shelf Markov Monte Carlo Chain method for computing posteriors of *black-box* computational models. Stay tuned.
+  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior, or even an approximation thereof, can be a challenging task. We recently developed a novel method and related toolbox, [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), which addresses exactly this problem. Check it out!
+
+- #### Can BADS return an approximate posterior, e.g. by computing the Hessian at the optimum?
+
+  First, just to clarify, the Hessian is a matrix of second derivatives, which can be used to build a crude approximation of the posterior via [Laplace's method](http://www.inference.org.uk/mackay/itprnn/ps/341.342.pdf). The answer to the question is nope, BADS cannot return the Hessian or an approximate posterior. The reason is that even if BADS tries to build a local Gaussian process approximation of the objective function, this might fail and we cannot trust this approximation at all to represent a valid posterior.
+
+  Instead, you should look into [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), a method that we developed specifically to compute approximate posterior distributions, and that can be used in synergy with BADS.
 
 - #### Are you planning to port BADS to other languages?
 
