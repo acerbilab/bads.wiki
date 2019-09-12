@@ -262,9 +262,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Can BADS handle any arbitrary amount of noise in the objective?
   
-  No. BADS works best if the standard deviation of the objective function, when evaluated in the vicinity of the solution, is of order `1` (this is the default assumption). If you approximately know the magnitude of the noise in the vicinity of the solution, you can help BADS by specifying it in advance (set `OPTIONS.NoiseSize = sigmaest`, where `sigmaest` is your estimate of the standard deviation).
+  No. BADS works best if the standard deviation of the objective function, when evaluated in the vicinity of the solution, is small with respect to changes in the objective function itself (that is, there is a good signal-to-noise ratio). In many cases, a standard deviation of order `1` or less should work (this is the default assumption). If you approximately know the magnitude of the noise in the vicinity of the solution, you can help BADS by specifying it in advance (set `OPTIONS.NoiseSize = sigmaest`, where `sigmaest` is your estimate of the standard deviation).
 
-  If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1. Note that the noise farther away from the solution can be much larger, and this is okay.
+  If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1 or even lower, as needed by your problem (see also this question).
+Note that the noise farther away from the solution can be larger, and this is usually okay.
 
 - #### Does BADS assume that the noise is the same for all inputs?
 
@@ -334,6 +335,14 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Nothing is wrong per se. BADS is a stochastic optimizer, so results may differ between different runs, even with the same initial condition `X0`. If the returned `FVAL` varies *substantially* across runs from the same starting point, it might be a sign that your function landscape is particularly difficult. If `FVAL` is similar across runs, but the returned optimum `X` varies substantially, it is a sign that your function has a plateau or ridge, with trade-offs between parameters.
 
   If you want to have reproducible results (and this advice applies beyond BADS), we recommend to fix MATLAB's random seed to some known quantity via `rng` (e.g., setting it to the run number).
+
+- #### I have been running BADS with a *stochastic* objective function from different starting point and I get different results each time. What can I do?
+
+  First of all, *slightly* different results are expected if your target function is noisy (be sure to have read and understood all the points under the [noisy objective function](#noisy-objective-function) section of the FAQ). So, if you are asking this question, I assume that it is because you find *wildly* different results.
+
+  Generally, substantially different results suggest that BADS is getting stuck due to excess noise in the target function with respect to actual improvements of the function in the neighborhood of the current point. For example, even if the expected value of the target function would have a non-zero gradient, it might be too hard for BADS to find a direction of improvement due to low signal-to-noise ratio, and thus both the poll and search steps repeatedly fail. For this reason, it is common for BADS to get stuck at various points in nearly-flat regions of parameter space.
+
+  The general solution of this problem, as also mentioned here, is to decrease the amount of noise in the target function (e.g., if you estimate the target function with Monte Carlo sampling, try increasing the number of samples).
 
 
 ## Miscellanea
