@@ -45,7 +45,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [During optimization I received a warning that `The mesh attempted to expand above maximum size too many times`. What does it mean?](#during-optimization-i-received-a-warning-that-the-mesh-attempted-to-expand-above-maximum-size-too-many-times-what-does-it-mean)
   - [I am passing a `NONBCON` function handle to BADS, but I get an error that `NONBCON should be a function handle that takes a matrix X as input and returns a column vector of bound violations`. What am I doing wrong?](#i-am-passing-a-nonbcon-function-handle-to-bads-but-i-get-an-error-that-nonbcon-should-be-a-function-handle-that-takes-a-matrix-x-as-input-and-returns-a-column-vector-of-bound-violations-what-am-i-doing-wrong)
   - [I have been running BADS with a deterministic objective function from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-bads-with-a-deterministic-objective-function-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
-  - [I have been running BADS with a stochastic objective function from different starting point and I get different results each time. What can I do?](#i-have-been-running-bads-with-a-stochastic-objective-function-from-different-starting-point-and-i-get-different-results-each-time-what-can-i-do)
+  - [I have been running BADS with a stochastic objective function from different starting points and I get different results each time. What can I do?](#i-have-been-running-bads-with-a-stochastic-objective-function-from-different-starting-points-and-i-get-different-results-each-time-what-can-i-do)
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
   - [Can BADS return an approximate posterior, e.g. by computing the Hessian at the optimum?](#can-bads-return-an-approximate-posterior-eg-by-computing-the-hessian-at-the-optimum)
@@ -265,7 +265,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   
   No. BADS works best if the standard deviation of the objective function, when evaluated in the vicinity of the solution, is small with respect to changes in the objective function itself (that is, there is a good signal-to-noise ratio). In many cases, a standard deviation of order `1` or less should work (this is the default assumption). If you approximately know the magnitude of the noise in the vicinity of the solution, you can help BADS by specifying it in advance (set `OPTIONS.NoiseSize = sigmaest`, where `sigmaest` is your estimate of the standard deviation).
 
-  If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1 or even lower, as needed by your problem (see also [this related question](#i-have-been-running-bads-with-a-stochastic-objective-function-from-different-starting-point-and-i-get-different-results-each-time-what-can-i-do)).
+  If the noise around the solution is too large, BADS will perform poorly. In that case, we recommend to increase the precision of your computation of the objective (e.g., by drawing more Monte Carlo samples) such that `sigmaest` is of order 1 or even lower, as needed by your problem (see also [this related question](#i-have-been-running-bads-with-a-stochastic-objective-function-from-different-starting-points-and-i-get-different-results-each-time-what-can-i-do)).
 Note that the noise farther away from the solution can be larger, and this is usually okay.
 
 - #### Does BADS assume that the noise is the same for all inputs?
@@ -337,7 +337,7 @@ Note that the noise farther away from the solution can be larger, and this is us
 
   If you want to have reproducible results (and this advice applies beyond BADS), we recommend to fix MATLAB's random seed to some known quantity via `rng` (e.g., setting it to the run number).
 
-- #### I have been running BADS with a *stochastic* objective function from different starting point and I get different results each time. What can I do?
+- #### I have been running BADS with a *stochastic* objective function from different starting points and I get different results each time. What can I do?
 
   First of all, *slightly* different results are expected if your target function is noisy (be sure to have read and understood all the points under the [noisy objective function](#noisy-objective-function) section of the FAQ). So, if you are asking this question, it is because you find *wildly* different results.
 
