@@ -29,6 +29,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Why do you estimate `FVAL` by averaging additional function evaluations? Can't you return the Gaussian process prediction at `X`?](#why-do-you-estimate-fval-by-averaging-additional-function-evaluations-cant-you-return-the-gaussian-process-prediction-at-x)
   - [How is `overhead` in `OUTPUT` defined?](#how-is-overhead-in-output-defined)
   - [What's in the undocumented outputs of BADS?](#whats-in-the-undocumented-outputs-of-bads)
+  - [Is it possible to output or inspect the optimization trajectory?](#is-it-possible-to-output-or-inspect-the-optimization-trajectory)
 - [Noisy objective function](#noisy-objective-function)
   - [What is a *noisy* objective function?](#what-is-a-noisy-objective-function)
   - [Why are noisy objective functions treated differently?](#why-are-noisy-objective-functions-treated-differently)
