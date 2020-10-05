@@ -19,6 +19,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [My objective function requires additional data/inputs. How do I pass them to BADS?](#my-objective-function-requires-additional-datainputs-how-do-i-pass-them-to-bads)
   - [How do I choose the starting point `X0`?](#how-do-i-choose-the-starting-point-x0)
   - [How do I choose `LB` and `UB`?](#how-do-i-choose-lb-and-ub)
+  - [What if I really have no idea how to choose the `LB` and `UB`?](#what-if-i-really-have-no-idea-how-to-choose-the-lb-and-ub)
   - [Does BADS support (partially) unconstrained optimization?](#does-bads-support-partially-unconstrained-optimization)
   - [Can I set `LB = UB` for some variable to fix it to a given value?](#can-i-set-lb--ub-for-some-variable-to-fix-it-to-a-given-value)
   - [How do I choose `PLB` and `PUB`?](#how-do-i-choose-plb-and-pub)
@@ -154,6 +155,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   Importantly, do **not** set `LB` to `0` for variables that can only be positive. Choose a small, *experimentally 
   meaningful* number. Do **not** pick extremely small numbers such as `eps` (which is about `1e-16`), unless they are 
   justified in the context of your problem.
+
+- #### What if I really have no idea how to choose the `LB` and `UB`?
+
+  It is true that occasionally some model parameters might not have an a priori *intuitive* range of values.  One could gain a bit of intuition via preliminary exploration of the function landscape (i.e., manually set some values). Then, you could set bounds to some mid-to-large values, and expand them if needed. We would still do not recommend to set incredibly large bounds.
 
 - #### Does BADS support (partially) unconstrained optimization?
 
