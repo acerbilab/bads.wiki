@@ -233,6 +233,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   structs are returned for debugging purposes, and we are not providing explicit support. 
   Future versions of BADS might change the interface or the internal structure of these outputs.
 
+- #### Is it possible to output or inspect the optimization trajectory?
+
+   The fifth (unofficial) output of BADS is a struct `OPTIMSTATE` which contains everything that happens during optimization. In particular, `OPTIMSTATE.X` is the list of sampled points, and `OPTIMSTATE.Y` their observed function values.
+
 ## Noisy objective function
 
 - #### What is a *noisy* objective function?
