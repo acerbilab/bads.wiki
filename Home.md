@@ -44,6 +44,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [For a noisy function, I noticed that the series of displayed `SD[f(x)]` sometimes shows sudden jumps (e.g., from ~1 to ~4). Is that normal?](#for-a-noisy-function-i-noticed-that-the-series-of-displayed-sdfx-sometimes-shows-sudden-jumps-eg-from-1-to-4-is-that-normal)
   - [Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?](#sometimes-as-actions-during-optimization-i-read-train-fail-what-does-it-mean)
 - [Troubleshooting](#troubleshooting)
+  - [Is there a way to check that BADS is running correctly — is it enough that it does not give warnings/errors?](#is-there-a-way-to-check-that-bads-is-running-correctly--is-it-enough-that-it-does-not-give-warningserrors)
   - [BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?](#bads-crashes-saying-that-the-returned-function-value-must-be-a-finite-real-valued-scalar-what-do-i-do)
   - [During optimization I received a warning that `The mesh attempted to expand above maximum size too many times`. What does it mean?](#during-optimization-i-received-a-warning-that-the-mesh-attempted-to-expand-above-maximum-size-too-many-times-what-does-it-mean)
   - [I am passing a `NONBCON` function handle to BADS, but I get an error that `NONBCON should be a function handle that takes a matrix X as input and returns a column vector of bound violations`. What am I doing wrong?](#i-am-passing-a-nonbcon-function-handle-to-bads-but-i-get-an-error-that-nonbcon-should-be-a-function-handle-that-takes-a-matrix-x-as-input-and-returns-a-column-vector-of-bound-violations-what-am-i-doing-wrong)
@@ -310,6 +311,10 @@ Note that the noise farther away from the solution can be larger, and this is us
   It means that BADS was unable to refit the Gaussian process model to the current local training set, usually due to numerical issues. Occasional failures are not reason of concern, in particular at the beginning or towards the end of the optimization. However, if a large number of training attempts are systematically failing, it might mean that BADS is having trouble. Sometimes this can be fixed by changing the problem parameterization, or perhaps there are other issues with the model.
 
 ## Troubleshooting
+
+- #### Is there a way to check that BADS is running correctly — is it enough that it does not give warnings/errors?
+
+  Currently, there are no ways to check the internal state of BADS while it is running, besides by looking at its [display](#display). And while the fact that no warnings/errors are shown is *encouraging*, it is not a sufficient condition to guarantee that everything ran correctly. For validation of the results, we recommend usual techniques such as comparing multiple independent runs of the algorithm, and various form of model checking.
 
 - #### BADS crashes saying that `The returned function value must be a finite real-valued scalar`. What do I do?
 
