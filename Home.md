@@ -295,9 +295,9 @@ Note that the noise farther away from the solution can be larger, and this is us
 
   Well spotted, but nothing to worry about. BADS keeps updating the estimate of `E[f(x)]` at the incumbent, which means that occasionally this value will *increase* across iterations, and sometimes it will oscillate for a few iterations. Also, if the noise is large, the Gaussian process approximation might occasionally fail, leading to outlier estimates for `E[f(x)]` (which should then recover in the subsequent iterations). All of this is part of the normal functioning of BADS.
 
-- #### For a noisy function, I noticed that the series of displayed `SD[f(x)]` shows sudden jumps (e.g., from ~1 to ~4). Is that normal?
+- #### For a noisy function, I noticed that the series of displayed `SD[f(x)]` sometimes shows sudden jumps (e.g., from ~1 to ~4). Is that normal?
 
-  First, recall that `SD[f(x)]` is the estimated posterior standard deviation of the target function at the incumbent (current best point). This estimate is obtained via the Gaussian process model built by BADS every few iterations. When the incumbent changes, or when BADS re-trains the Gaussian process model, the uncertainty about the value at the incumbent will also change, sometimes substantially. In most cases, such jumps are part of the normal behavior of the algorithm.
+  First, recall that `SD[f(x)]` is the estimated posterior standard deviation of the target function at the incumbent (current best point). This estimate is obtained via the Gaussian process model built by BADS every few iterations. When the incumbent changes, or when BADS re-trains the Gaussian process model, the uncertainty about the value at the incumbent will also change, sometimes substantially (e.g., if the estimated observation noise parameter has changed, or if the incumbent has moved to a new region). In most cases, such jumps are part of the normal behavior of the algorithm.
 
 - #### Sometimes as `Actions` during optimization I read `Train (fail)`. What does it mean?
 
