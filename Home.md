@@ -50,6 +50,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [I am passing a `NONBCON` function handle to BADS, but I get an error that `NONBCON should be a function handle that takes a matrix X as input and returns a column vector of bound violations`. What am I doing wrong?](#i-am-passing-a-nonbcon-function-handle-to-bads-but-i-get-an-error-that-nonbcon-should-be-a-function-handle-that-takes-a-matrix-x-as-input-and-returns-a-column-vector-of-bound-violations-what-am-i-doing-wrong)
   - [I have been running BADS with a deterministic objective function from the same starting point, but I get different results each time. Is something wrong?](#i-have-been-running-bads-with-a-deterministic-objective-function-from-the-same-starting-point-but-i-get-different-results-each-time-is-something-wrong)
   - [I have been running BADS with a stochastic objective function from different starting points and I get different results each time. What can I do?](#i-have-been-running-bads-with-a-stochastic-objective-function-from-different-starting-points-and-i-get-different-results-each-time-what-can-i-do)
+  - [On some problems, BADS seems to get stuck and stop too early. Is there a way to tune BADS to optimize towards a higher precision result or to have it optimize for longer?]()
 - [Miscellanea](#miscellanea)
   - [This is interesting, but shouldn't we ideally compute full posterior distributions?](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions)
   - [Can BADS return an approximate posterior, e.g. by computing the Hessian at the optimum?](#can-bads-return-an-approximate-posterior-eg-by-computing-the-hessian-at-the-optimum)
@@ -365,6 +366,12 @@ Note that the noise farther away from the solution can be larger, and this is us
 
   The general solution of this problem, as also mentioned [in this question](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective), is to decrease the amount of noise in the target function (e.g., if you estimate the target function via Monte Carlo sampling, try increasing the number of samples). While we generally found that a SD of the noise of 1 or less in the vicinity of the solution works for most problems, a particularly difficult (e.g., flat) objective function might need even lower amounts of noise for robust convergence, so [YMMV](https://www.urbandictionary.com/define.php?term=ymmv).
 
+- #### On some problems, BADS seems to get stuck and stop too early. Is there a way to tune BADS to optimize towards a higher precision result or to have it optimize for longer?
+
+  There are some input arguments one can modify in BADS to make the algorithm poll or search for longer. This might help *in some cases* (especially for noisy objectives).
+  If you want BADS to search for longer at each iteration, you can modify two key options in the OPTIONS struct that you pass to the algorithm:
+  - Set `OPTIONS.CompletePoll = true` (default is `false`). This will force BADS to finish the "poll" step (more info in the paper) instead of skipping it when it thinks that it is not worth continuing. This is public option of BADS.
+  - Change `OPTIONS.SearchNtry`. Be careful that this is a "secret" option of BADS, and I do not recommend to change it unless you have to. The default value is `max(D,floor(3+D/2))`, where `D` is the dimensionality of the target function. This quantity represents the minimum number of attempted searches (via local Bayesian optimization) per iteration. You can try and increase it to force BADS to search for longer in each iteration.
 
 ## Miscellanea
 
