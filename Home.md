@@ -376,7 +376,9 @@ Note that the noise farther away from the solution can be larger, and this is us
 
 - #### On some problems, BADS seems to find a reasonably good solution, but then it takes a long time to converge, spending many iterations at very small values of `MeshScale`. Is there a way to tune BADS to stop earlier once it finds a decent solution?
 
-  This issue is relatively common with [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function). If it seems that BADS is spending too much time to converge at small mesh scales, consider modifying `OPTIONS.TolMesh`. This option determines a bunch of BADS behaviors, including the termination condition when the normalized `MeshScale` goes below a threshold. The default value is `OPTIONS.TolMesh = 1e-6`, which may be exceedingly conservative for stochastic problems. You could try larger values, such as `OPTIONS.TolMesh = 1e-5` or even `OPTIONS.TolMesh = 1e-4`. However, use higher values at your own risk, in that you might be terminating a run which is still improving on the solution.
+  This issue is relatively common with [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function). If it seems that BADS is spending too much time to converge at small mesh scales, e.g., dozens and dozens of iterations spent at `MeshScale` below `0.0001` or so, with little changes to the value of `f(x)` (or `E[f(x)]` for noisy targets) consider modifying `OPTIONS.TolMesh`. 
+
+  This option determines a bunch of BADS behaviors, including the termination condition when the normalized `MeshScale` goes below a threshold. The default value is `OPTIONS.TolMesh = 1e-6`, which may be exceedingly conservative for stochastic problems. You could try larger values, such as `OPTIONS.TolMesh = 1e-5` or even `OPTIONS.TolMesh = 1e-4`. However, use higher values at your own risk, in that you might be terminating a run which is still improving on the solution.
 
 ## Miscellanea
 
