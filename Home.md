@@ -373,6 +373,10 @@ Note that the noise farther away from the solution can be larger, and this is us
   - Set `OPTIONS.CompletePoll = true` (default is `false`). This will force BADS to finish the "poll" step (more info in the paper) instead of skipping it when it thinks that it is not worth continuing. This is public option of BADS.
   - Change `OPTIONS.SearchNtry`. Be careful that this is a "secret" option of BADS, and I do not recommend to change it unless you have to. The default value is `max(D,floor(3+D/2))`, where `D` is the dimensionality of the target function. This quantity represents the minimum number of attempted searches (via local Bayesian optimization) per iteration. You can try and increase it to force BADS to search for longer in each iteration.
 
+- #### On some problems, BADS seems to find a reasonably good solution, but then it takes a long time to converge, spending many iterations at very small values of `MeshScale`. Is there a way to tune BADS to stop earlier once it finds a decent solution?
+
+  This issue is relatively common with [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function). If it seems that BADS is spending too much time to converge at small mesh scales, consider modifying `OPTIONS.TolMesh`. This option determines a bunch of BADS behavior, including the termination condition when the normalized `MeshScale` goes below a threshold. The default value is `OPTIONS.TolMesh = 1e-6`, which may be exceedingly conservative for stochastic problems. You could try larger values, such as `OPTIONS.TolMesh = 1e-5` or even `OPTIONS.TolMesh = 1e-4`. However, use higher values at your own risk, in that you might be terminating a run which is still improving on the solution.
+
 ## Miscellanea
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
