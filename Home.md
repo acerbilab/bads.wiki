@@ -392,5 +392,4 @@ Note that the noise farther away from the solution can be larger, and this is us
 
 - #### Are you planning to port BADS to other languages?
 
-  There is a plan to port BADS to Python, although there is no roadmap for that yet. It will depend on several factors, 
-  primarily whether I can find someone to help me along the way. See also [here](https://github.com/lacerbi/bads#bads-for-other-programming-languages) for updates.
+  Yes, we are currently porting BADS to Python. The project is at an early stage and there is no release date for that yet. See also [here](https://github.com/lacerbi/bads#bads-for-other-programming-languages) for updates.
