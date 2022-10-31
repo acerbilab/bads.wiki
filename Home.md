@@ -78,13 +78,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   If the objective function is smooth and analytical, we would recommend to use `fmincon` instead (possibly feeding it the analytically calculated gradient).
   If you can afford tens or even hundreds of thousand function evaluations, `cmaes` (with *active* covariance adaptation) is also a valid alternative.
 
-  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions), instead of getting only a point estimate via optimization. To this end, you could use Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/). Alternatively, we developed a method to compute approximate posterior distributions, [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), which can be used in synergy with BADS.
+  In these cases, you may also consider [computing the full posterior](#this-is-interesting-but-shouldnt-we-ideally-compute-full-posterior-distributions), instead of getting only a point estimate via optimization. To this end, you could use Markov Chain Monte Carlo, e.g. via [Stan](http://mc-stan.org/) or [PyMC3](https://docs.pymc.io/). Alternatively, we developed a method to compute approximate posterior distributions, [Variational Bayesian Monte Carlo](https://github.com/acerbilab/vbmc), which can be used in synergy with BADS.
 
 ## Installation
 
 - #### Where can I download BADS?
 
-  [Here](https://github.com/lacerbi/bads/archive/master.zip).
+  [Here](https://github.com/acerbilab/bads/archive/master.zip).
 
 - #### Which MATLAB toolboxes or external packages does BADS require?
 
@@ -376,7 +376,7 @@ Note that the noise farther away from the solution can be larger, and this is us
 
 - #### On some problems, BADS seems to find a reasonably good solution, but then it takes a long time to converge, spending many iterations at very small values of `MeshScale`. Is there a way to tune BADS to stop earlier once it finds a decent solution?
 
-  This issue is relatively common with [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function). If it seems that BADS is spending too much time to converge at small mesh scales, e.g., dozens and dozens of iterations spent at `MeshScale` below `0.0001` or so, with little changes to the value of `f(x)` (or `E[f(x)]` for noisy targets) consider modifying `OPTIONS.TolMesh`. 
+  This issue is relatively common with [noisy objective functions](https://github.com/acerbilab/bads/wiki#noisy-objective-function). If it seems that BADS is spending too much time to converge at small mesh scales, e.g., dozens and dozens of iterations spent at `MeshScale` below `0.0001` or so, with little changes to the value of `f(x)` (or `E[f(x)]` for noisy targets) consider modifying `OPTIONS.TolMesh`. 
 
   This option determines a bunch of BADS behaviors, including the termination condition when the normalized `MeshScale` goes below a threshold. The default value is `OPTIONS.TolMesh = 1e-6`, which may be exceedingly conservative for stochastic problems. You could try larger values, such as `OPTIONS.TolMesh = 1e-5` or even `OPTIONS.TolMesh = 1e-4`. However, use higher values at your own risk, in that you might be terminating a run which is still improving on the solution.
 
@@ -384,14 +384,14 @@ Note that the noise farther away from the solution can be larger, and this is us
 
 - #### This is interesting, but shouldn't we ideally compute full posterior distributions?
 
-  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior, or even an approximation thereof, can be a challenging task. We recently developed a novel method and related toolbox, [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), which addresses exactly this problem. Check it out!
+  Yes, we should! However, given the typical class of model-fitting problems BADS is designed for (see [here](#which-kind-of-problems-is-bads-suited-for)), obtaining the full posterior, or even an approximation thereof, can be a challenging task. We recently developed a novel method and related toolbox, [Variational Bayesian Monte Carlo](https://github.com/acerbilab/vbmc), which addresses exactly this problem. Check it out!
 
 - #### Can BADS return an approximate posterior, e.g. by computing the Hessian at the optimum?
 
   First, just to clarify, the Hessian is a matrix of second derivatives, which can be used to build a crude approximation of the posterior via [Laplace's method](http://www.inference.org.uk/mackay/itprnn/ps/341.342.pdf). The answer to the question is nope, BADS cannot return the Hessian or an approximate posterior. The reason is that even if BADS tries to build a local Gaussian process approximation of the objective function, this might fail and we cannot trust this approximation at all to represent a valid posterior.
 
-  Instead, you should look into [Variational Bayesian Monte Carlo](https://github.com/lacerbi/vbmc), a method that we developed specifically to compute approximate posterior distributions, and that can be used in synergy with BADS.
+  Instead, you should look into [Variational Bayesian Monte Carlo](https://github.com/acerbilab/vbmc), a method that we developed specifically to compute approximate posterior distributions, and that can be used in synergy with BADS.
 
 - #### Are you planning to port BADS to other languages?
 
-  Yes, we are currently porting BADS to Python. The project is at an early stage and there is no release date for that yet. See also [here](https://github.com/lacerbi/bads#bads-for-other-programming-languages) for updates.
+  Yes, we are currently porting BADS to Python. The project is at an early stage and there is no release date for that yet. See also [here](https://github.com/acerbilab/bads#bads-for-other-programming-languages) for updates.
