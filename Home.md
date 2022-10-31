@@ -286,6 +286,19 @@ Note that the noise farther away from the solution can be larger, and this is us
 
   Yes and no. The Gaussian process (GP) model built by BADS is *homoskedastic*, that is, it assumes constant noise across the input space. However, the GP model is built using only a *local* set of points, so BADS will adapt to local characteristics of the objective function, including amounts of noise that depend on the location.
 
+  You can help BADS optimize a *heteroskedastic* target (i.e., with input-dependent noise) by providing an estimate of the noise at each location, as specified in the questions below.
+
+- #### Should I provide an estimate of the noise associated with each target evaluation?
+
+  Yes, you should if you can! This may considerably help BADS, especially if the target is particularly noisy or strongly heteroskedastic. Remember to:
+
+    - manually set `OPTIONS.SpecifyTargetNoise` to `true`;
+    - pass to BADS a target function `fun` that returns as second output an estimate of the standard deviation (SD) of the function evaluation at `X`. See below and Example 4 in the [BADS tutorial](https://github.com/acerbilab/bads/blob/master/bads_examples.m) for further information.
+
+- #### How do I estimate the standard deviation of a noisy target?
+
+  If you use [*inverse binomial sampling* (IBS)](https://github.com/acerbilab/ibs), the algorithm returns the variability of the estimate as second output. Just ensure that the variability is returned as *standard deviation* (SD) and not as the variance (depending on the implementation, you may have to change some options of `ibslike`). Otherwise, you can also estimate the SD via bootstrap or similar approaches.
+
 ## Display
 
 - #### What are the quantities displayed by BADS during optimization?
