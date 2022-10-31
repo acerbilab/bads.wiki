@@ -1,7 +1,7 @@
 # BADS: Frequently Asked Questions
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
-If you have questions not covered here, please feel free to ask me at luigi.acerbi@helsinki.fi (putting 'BADS' in the subject of the email).
+If you have questions not covered here, please feel free to ask in the lab [Discussions forum](https://github.com/orgs/acerbilab/discussions).
 
 ## Table of contents
 
