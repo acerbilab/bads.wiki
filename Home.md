@@ -38,6 +38,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - [Should I tell BADS that my objective is noisy?](#should-i-tell-bads-that-my-objective-is-noisy)
   - [Can BADS handle any arbitrary amount of noise in the objective?](#can-bads-handle-any-arbitrary-amount-of-noise-in-the-objective)
   - [Does BADS assume that the noise is the same for all inputs?](#does-bads-assume-that-the-noise-is-the-same-for-all-inputs)
+  - [Should I provide an estimate of the noise associated with each target evaluation?](#should-i-provide-an-estimate-of-the-noise-associated-with-each-target-evaluation)
+  - [How do I estimate the standard deviation of a noisy target?](#how-do-i-estimate-the-standard-deviation-of-a-noisy-target)
 - [Display](#display)
   - [What are the quantities displayed by BADS during optimization?](#what-are-the-quantities-displayed-by-bads-during-optimization)
   - [For a noisy function, I noticed that the series of displayed `E[f(x)]` values is *not* monotonically decreasing. Should I worry?](#for-a-noisy-function-i-noticed-that-the-series-of-displayed-efx-values-is-not-monotonically-decreasing-should-i-worry)
