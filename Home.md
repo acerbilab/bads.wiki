@@ -175,8 +175,12 @@ If you have questions not covered here, please feel free to ask in the lab [Disc
 
 - #### Can I set `LB = UB` for some variable to fix it to a given value?
 
-  Yes, you can. *Fixed* variables are variables for which `X0`,`LB`,`UB`,`PLB`, and `PUB` are all equal. 
+  Yes, you can in BADS for MATLAB. *Fixed* variables are variables for which `X0`,`LB`,`UB`,`PLB`, and `PUB` are all equal. 
   These variables will become constants, and BADS will internally run on an optimization problem with reduced dimensionality.
+  
+  This feature is not yet available in PyBADS. As a workaround, you can create another function of reduced input dimensionality 
+  (e.g., via a `lambda` function) that calls your original function, and fixes some of the parameters to the values you want 
+  to keep fixed.
 
 - #### How do I choose `PLB` and `PUB`?
 
