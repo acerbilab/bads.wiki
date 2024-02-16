@@ -3,7 +3,7 @@
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
 If you have questions not covered here, please feel free to ask in the lab [Discussions forum](https://github.com/orgs/acerbilab/discussions).
 
-This FAQ was started for the [MATLAB version of BADS](https://github.com/acerbilab/bads), but many questions apply equally to its Python implementation, [PyBADS](https://github.com/acerbilab/pybads).
+This FAQ was started for the MATLAB version of [BADS](https://github.com/acerbilab/bads), but many questions apply equally to its Python implementation, [PyBADS](https://github.com/acerbilab/pybads).
 
 ## Table of contents
 
