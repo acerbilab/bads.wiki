@@ -413,4 +413,4 @@ Note that the noise farther away from the solution can be larger, and this is us
 
 - #### Are you planning to port BADS to other languages?
 
-  Yes, we are currently porting BADS to Python. The project is at an early stage and there is no release date for that yet. See also [here](https://github.com/acerbilab/bads#bads-for-other-programming-languages) for updates.
+  BADS is currently available as a [MATLAB toolbox](https://github.com/acerbilab/bads) and [Python package](https://github.com/acerbilab/pybads). No other ports are currently planned, but please get in touch if interested.
